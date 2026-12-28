@@ -6,7 +6,7 @@
 
 By downloading, installing, or using ScalerBuddy for Firefox (the "Extension"), you agree to these Terms of Use. If you do not agree, do not install or use the Extension, and uninstall it if already installed.
 
-> ScalerBuddy for Firefox is a student-built, independent utility. It is **not affiliated with, endorsed by, or sponsored by Scaler / Scaler Education Pvt. Ltd. / InterviewBit**, by **Scaler++** or its author, or by Mozilla or Google. The Scaler and Scaler++ names belong to their respective owners and are used only to identify what the Extension works with.
+> ScalerBuddy for Firefox is a student-built, independent utility. It is **not affiliated with, endorsed by, or sponsored by Scaler / Scaler Education Pvt. Ltd. / InterviewBit**, or by Mozilla or Google. The Scaler name belongs to its owners and is used only to identify the service the Extension works with.
 
 ## 1. What the Extension Does
 
@@ -45,7 +45,6 @@ The Extension interacts with services operated by third parties, including Scale
 
 - The Scaler name and marks, all course content, lecture recordings, problem statements, and Scaler website assets remain the property of their respective owners. Nothing in these Terms transfers any right in that material to you.
 - The Extension's **own original source code** is licensed under the **MIT License** as stated in `LICENSE`. Third-party code included with the Extension (`lib/mux-mp4.min.js`) remains under its own license (Apache-2.0, see `lib/mux.js.LICENSE.txt` and `LICENSE`). Nothing in these Terms restricts rights granted to you under those software licenses.
-- The Extension contains no code from Scaler++, which does not provide an open-source license for its code.
 
 ## 6. Availability, Changes, and Discontinuation
 
