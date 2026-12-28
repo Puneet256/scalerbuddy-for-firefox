@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party software notice:
-
-`lib/mux-mp4.min.js` is mux.js 6.3.0 (mp4 build), Copyright (c) Brightcove, Inc.
-and mux.js contributors, licensed under the Apache License, Version 2.0.
-The full Apache-2.0 license text is included in `lib/mux.js.LICENSE.txt`, and
-the license header is retained inside `lib/mux-mp4.min.js`.
