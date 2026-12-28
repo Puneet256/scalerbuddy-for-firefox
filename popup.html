@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScalerBuddy for Firefox</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div class="header-text">
+      <h1>ScalerBuddy for Firefox</h1>
+      <p id="page-info">Checking current tab…</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="warning" class="notice hidden">
+      Open a Scaler page with a recording, start playing the video, and then click this icon.
+    </div>
+
+    <div id="empty" class="notice hidden">
+      <strong>No stream captured for this tab yet.</strong>
+      <ol>
+        <li>Start playing the recording (the video has to actually play). On multi-part class sessions, open the recording list once — all parts are detected automatically.</li>
+        <li>Wait a couple of seconds for the stream to load.</li>
+        <li>Click <em>Refresh</em> below, or use the <em>Download MP4</em> pill that appears on the page.</li>
+      </ol>
+    </div>
+
+    <section id="list-wrap" class="hidden">
+      <div class="source-card">
+        <div class="source-head">
+          <span class="badge">HIGHEST QUALITY</span>
+          <span id="source-kind" class="source-kind"></span>
+        </div>
+        <p id="source-desc" class="source-desc"></p>
+      </div>
+
+      <div id="status-box" class="status-box hidden">
+        <div class="status-head">
+          <span id="status-message" class="status-message"></span>
+          <span id="status-pct" class="count"></span>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-inner"></div></div>
+        <p id="status-detail" class="status-detail"></p>
+        <p id="status-error" class="status-error error-text hidden"></p>
+      </div>
+
+      <button id="download-btn" class="primary" type="button">Download highest quality</button>
+      <button id="cancel-btn" class="ghost danger hidden" type="button">Cancel download</button>
+      <p class="hint">The highest-quality video + audio variant is chosen automatically and downloaded in the background, then saved to Downloads/Scaler/ with no new tab.</p>
+    </section>
+
+    <div class="footer-row">
+      <button id="refresh-btn" class="ghost" type="button">Refresh</button>
+    </div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

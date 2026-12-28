@@ -1,0 +1,19 @@
+# Build and signing output
+dist/
+web-ext-artifacts/
+*.xpi
+
+# Dependencies (no runtime npm dependencies are required)
+node_modules/
+
+# Local secrets and AMO API credentials - never commit
+.env
+.env.*
+secrets.json
+amo-credentials.json
+
+# Logs and OS / editor files
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini

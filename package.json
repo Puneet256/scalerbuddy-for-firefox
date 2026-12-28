@@ -1,0 +1,15 @@
+{
+  "name": "scalerbuddy-for-firefox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial Firefox/Zen extension that downloads Scaler lecture recordings you have access to as verified MP4 files with audio.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/parser.test.js test/assembler.test.js test/remux.test.js test/engine.test.js test/pagehook.test.js test/background.test.js",
+    "check": "node --check background.js && node --check popup.js && node --check downloader.js && node --check content/capture.js && node --check content/page-hook.js && node --check lib/download-engine.js && node --check lib/mp4-remux.js && node --check lib/mp4-assembler.js && node --check lib/hls-parser.js && node --check scripts/common.js && node --check scripts/build.js && node --check scripts/sign-unlisted.js && node --check scripts/lint.js",
+    "lint": "node scripts/lint.js",
+    "build": "node scripts/build.js",
+    "sign": "node scripts/sign-unlisted.js",
+    "release": "npm run check && npm test && npm run build"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScalerBuddy for Firefox</title>
+  <link rel="stylesheet" href="downloader.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="34" height="34">
+        <div>
+          <h1>ScalerBuddy for Firefox</h1>
+          <p class="tagline">MP4 with audio · saved to <code>Downloads/Scaler/</code></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card title-card">
+        <h2 id="video-title">Loading…</h2>
+        <p id="source-info" class="muted"></p>
+      </section>
+
+      <section id="loading-view" class="card state-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <h2 id="loading-text">Reading playlist…</h2>
+          <p class="muted">Fetching the stream information from Scaler.</p>
+        </div>
+      </section>
+
+      <section id="error-view" class="card state-card error-card hidden">
+        <div class="state-icon error">!</div>
+        <div class="state-body">
+          <h2>Download could not start</h2>
+          <p id="error-text" class="error-text"></p>
+          <button id="retry-btn" class="btn" type="button">Try again</button>
+        </div>
+      </section>
+
+      <section id="setup-view" class="card hidden">
+        <div class="card-heading">
+          <h2>Choose quality</h2>
+          <span id="stream-summary" class="pill-note"></span>
+        </div>
+        <div id="variants" class="variant-list" role="radiogroup" aria-label="Quality"></div>
+        <div id="encryption-note" class="note hidden"></div>
+        <div class="actions">
+          <button id="start-btn" class="btn primary" type="button">Download MP4</button>
+          <p class="hint">The video downloads in chunks, is converted to MP4 in this tab, then saved to your Downloads folder. Keep this tab open until it finishes.</p>
+        </div>
+      </section>
+
+      <section id="progress-view" class="card hidden">
+        <div class="card-heading">
+          <h2 id="progress-title">Downloading…</h2>
+          <span id="progress-pct" class="pill-note">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="progress-bar-inner" class="progress-inner"></div>
+        </div>
+        <p id="progress-stats" class="stats">Starting…</p>
+        <div class="actions row">
+          <button id="cancel-btn" class="btn danger" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <section id="done-view" class="card state-card done-card hidden">
+        <div class="state-icon done">✓</div>
+        <div class="state-body">
+          <h2>Download complete</h2>
+          <p id="done-detail" class="done-detail"></p>
+          <p class="hint">The MP4 is a standard, non-fragmented file with video and audio, so seeking and playback work reliably in VLC, MPV, modern browsers and other players.</p>
+          <div class="actions row">
+            <button id="show-folder-btn" class="btn primary inline" type="button">Show in folder</button>
+            <button id="another-btn" class="btn" type="button">Download another quality</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card log-card">
+        <div class="card-heading">
+          <h2>Activity</h2>
+        </div>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="lib/hls-parser.js"></script>
+  <script src="lib/mux-mp4.min.js"></script>
+  <script src="lib/mp4-remux.js"></script>
+  <script src="lib/mp4-assembler.js"></script>
+  <script src="downloader.js"></script>
+</body>
+</html>
