@@ -80,8 +80,6 @@ npm.cmd run build    # build a clean extension zip in dist/
 
 **Use only your own legitimate access.** Use the extension with your own Scaler account and only on recordings your account is authorized to view.
 
-**Scaler's Terms restrict downloading and sharing.** Scaler's Terms of Use (`https://scaler.com/terms`) grant a personal, revocable license and prohibit copying or downloading content unless Scaler specifically allows it, and prohibit distributing content without authorization; breaches of their rules can lead to account suspension or termination. Check whether a given recording may be downloaded (for example an official download option or written permission from Scaler) and follow Scaler's terms. Lecture recordings remain copyrighted by Scaler and its licensors — download for private offline viewing only and **never share, upload, or redistribute** recordings.
-
 **No paywall, login, or DRM bypass.** The extension does not unlock paid content, guess or forge URLs, or break DRM. It reuses your existing browser session, stops with a clear error on HTTP 401/403, and rejects DRM-protected playlists.
 
 **Your responsibility.** You alone are responsible for complying with Scaler's terms, academic policies, and applicable law. The software is provided "as is" (see `LICENSE`), without warranty, and releases may be updated, restricted, or removed at any time.
