@@ -50,8 +50,10 @@ npm.cmd run release
 
 `npm.cmd run release` runs syntax checks, all unit tests, then builds. Output in `dist/`:
 
-- `dist/scalerbuddy-for-firefox-1.0.0.zip` (versioned)
-- `dist/scalerbuddy-for-firefox.zip` (stable filename — upload this one)
+- `dist/scalerbuddy-for-firefox-1.0.0.zip` and `dist/scalerbuddy-for-firefox-1.0.0.xpi` (versioned)
+- `dist/scalerbuddy-for-firefox.zip` and `dist/scalerbuddy-for-firefox.xpi` (stable filenames — upload these)
+
+The `.xpi` is the same ZIP payload under the extension Firefox's ESR / Developer Edition / Nightly install flow expects (it is not Mozilla-signed; regular Firefox/Zen still require the `about:debugging` temporary method — see README).
 
 The zip contains **only** runtime extension files plus `LICENSE` and `lib/mux.js.LICENSE.txt`. `test/`, `scripts/`, `docs/`, `.git*`, `package.json`, `README.md` and `TERMS.md` are excluded, and `manifest.json` sits at the zip root (verified automatically by the build script).
 
@@ -63,7 +65,7 @@ The zip contains **only** runtime extension files plus `LICENSE` and `lib/mux.js
 2. In **Choose a tag**, type `v1.0.0` and select **Create new tag: `v1.0.0` on publish** (the tag should point at the `main` branch you just pushed).
 3. Release title: `ScalerBuddy for Firefox v1.0.0`.
 4. Leave **Set as a pre-release** unchecked so `releases/latest/...` links point to it.
-5. Upload `dist/scalerbuddy-for-firefox.zip` as the release asset.
+5. Upload `dist/scalerbuddy-for-firefox.zip` **and** `dist/scalerbuddy-for-firefox.xpi` as release assets.
 6. Add short release notes: what's in this version, known limits, and a reminder that this is an unofficial project for personal offline use where permitted by Scaler.
 7. **Publish release**.
 
@@ -74,16 +76,18 @@ The zip contains **only** runtime extension files plus `LICENSE` and `lib/mux.js
 ```powershell
 gh release create v1.0.0 `
   "dist/scalerbuddy-for-firefox.zip" `
+  "dist/scalerbuddy-for-firefox.xpi" `
   --title "ScalerBuddy for Firefox v1.0.0" `
   --notes "Initial public release of ScalerBuddy for Firefox. Unofficial project; not affiliated with Scaler. Use only for content you have legitimate access to, in compliance with Scaler's terms, and do not redistribute recordings."
 ```
 
 ## 5. Your permanent download link
 
-Because the uploaded filename is always `scalerbuddy-for-firefox.zip`, GitHub's `releases/latest/download/` URL stays valid forever without editing it after each release:
+Because the uploaded filenames are always `scalerbuddy-for-firefox.zip` and `scalerbuddy-for-firefox.xpi`, GitHub's `releases/latest/download/` URL stays valid forever without editing it after each release:
 
 ```text
 https://github.com/Puneet256/scalerbuddy-for-firefox/releases/latest/download/scalerbuddy-for-firefox.zip
+https://github.com/Puneet256/scalerbuddy-for-firefox/releases/latest/download/scalerbuddy-for-firefox.xpi
 ```
 
 Human-readable Releases page (good to share alongside it — it shows version notes and disclaimers):

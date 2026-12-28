@@ -20,6 +20,15 @@ It works on any Scaler page where a recording plays — class sessions with mult
 
 Temporary add-ons are removed when the browser closes. Repeat step 3 after restarting the browser. To update, replace the files with the newer version and click **Reload** on the `about:debugging` page.
 
+### Permanent install on Firefox ESR / Developer Edition / Nightly
+
+Release builds of Firefox and Zen only accept Mozilla-signed extensions, so the steps above are the way to go there. On **Firefox ESR, Developer Edition, or Nightly** you can instead install the provided `scalerbuddy-for-firefox.xpi` permanently (it is the same package under the `.xpi` extension and is **not** Mozilla-signed):
+
+1. In `about:config`, accept the warning and set `xpinstall.signatures.required` to **`false`** (boolean).
+2. Go to `about:addons` → click the **gear icon** → **Install Add-on From File…** and select `scalerbuddy-for-firefox.xpi`.
+
+Regular Firefox Release and default Zen will refuse unsigned add-ons — use the temporary `about:debugging` method there.
+
 ## Use
 
 1. Open the Scaler recording page while logged into your own Scaler account.
