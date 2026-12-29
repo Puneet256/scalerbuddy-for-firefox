@@ -40,18 +40,19 @@ To recreate the remote from scratch:
 
 Suggested repo settings: **About → Description:** `Unofficial Firefox extension to save accessible Scaler lecture recordings as verified MP4 files with audio. Not affiliated with Scaler.` Topics: `firefox-extension`, `webextension`, `unofficial` (avoid tags implying official Scaler endorsement).
 
-## 3. Build the release file
+## 3. Build the release files
 
-Requires Node.js and internet access (the scripts run Mozilla's `web-ext` via `npx` on demand and cache it).
+Requires Node.js 20+ and internet access once (`npm.cmd ci` installs the pinned `web-ext@10.10.0` from npm; no `npx` on demand any more).
 
 ```powershell
 npm.cmd run release
 ```
 
-`npm.cmd run release` runs syntax checks, all unit tests, then builds. Output in `dist/`:
+`npm.cmd run release` runs syntax checks, all unit tests, then builds the add-on package and the AMO source archive. Output in `dist/`:
 
-- `dist/scalerbuddy-for-firefox-1.0.0.zip` and `dist/scalerbuddy-for-firefox-1.0.0.xpi` (versioned)
+- `dist/scalerbuddy-for-firefox-1.0.0.zip` and `dist/scalerbuddy-for-firefox-1.0.0.xpi` (versioned add-on package)
 - `dist/scalerbuddy-for-firefox.zip` and `dist/scalerbuddy-for-firefox.xpi` (stable filenames — upload these)
+- `dist/scalerbuddy-for-firefox-1.0.0-source.zip` and `dist/scalerbuddy-for-firefox-source.zip` (source archive — upload the stable-named one to AMO and GitHub)
 
 The `.xpi` is the same ZIP payload under the extension Firefox's ESR / Developer Edition / Nightly install flow expects (it is not Mozilla-signed; regular Firefox/Zen still require the `about:debugging` temporary method — see README).
 
@@ -65,7 +66,7 @@ The zip contains **only** runtime extension files plus `LICENSE` and `lib/mux.js
 2. In **Choose a tag**, type `v1.0.0` and select **Create new tag: `v1.0.0` on publish** (the tag should point at the `main` branch you just pushed).
 3. Release title: `ScalerBuddy for Firefox v1.0.0`.
 4. Leave **Set as a pre-release** unchecked so `releases/latest/...` links point to it.
-5. Upload `dist/scalerbuddy-for-firefox.zip` **and** `dist/scalerbuddy-for-firefox.xpi` as release assets.
+5. Upload `dist/scalerbuddy-for-firefox.zip` **and** `dist/scalerbuddy-for-firefox.xpi` as release assets. Also upload `dist/scalerbuddy-for-firefox-source.zip` (the public source archive, the same file that goes to AMO) so the release ships its own source.
 6. Add short release notes: what's in this version, known limits, and a reminder that this is an unofficial project for personal offline use where permitted by Scaler.
 7. **Publish release**.
 
@@ -77,17 +78,19 @@ The zip contains **only** runtime extension files plus `LICENSE` and `lib/mux.js
 gh release create v1.0.0 `
   "dist/scalerbuddy-for-firefox.zip" `
   "dist/scalerbuddy-for-firefox.xpi" `
+  "dist/scalerbuddy-for-firefox-source.zip" `
   --title "ScalerBuddy for Firefox v1.0.0" `
   --notes "Initial public release of ScalerBuddy for Firefox. Unofficial project; not affiliated with Scaler. Use only for content you have legitimate access to, in compliance with Scaler's terms, and do not redistribute recordings."
 ```
 
 ## 5. Your permanent download link
 
-Because the uploaded filenames are always `scalerbuddy-for-firefox.zip` and `scalerbuddy-for-firefox.xpi`, GitHub's `releases/latest/download/` URL stays valid forever without editing it after each release:
+Because the uploaded filenames are always `scalerbuddy-for-firefox.zip`, `scalerbuddy-for-firefox.xpi` and `scalerbuddy-for-firefox-source.zip`, GitHub's `releases/latest/download/` URL stays valid forever without editing it after each release:
 
 ```text
 https://github.com/Puneet256/scalerbuddy-for-firefox/releases/latest/download/scalerbuddy-for-firefox.zip
 https://github.com/Puneet256/scalerbuddy-for-firefox/releases/latest/download/scalerbuddy-for-firefox.xpi
+https://github.com/Puneet256/scalerbuddy-for-firefox/releases/latest/download/scalerbuddy-for-firefox-source.zip
 ```
 
 Human-readable Releases page (good to share alongside it — it shows version notes and disclaimers):
@@ -108,7 +111,7 @@ Tell people to **extract** the zip after downloading, then load `manifest.json` 
    git push
    npm.cmd run release
    ```
-4. Create tag + GitHub Release `v1.0.1` and upload the new `dist/scalerbuddy-for-firefox.zip`.
+4. Create tag + GitHub Release `v1.0.1` and upload the new `dist/scalerbuddy-for-firefox.zip`, `dist/scalerbuddy-for-firefox.xpi` and `dist/scalerbuddy-for-firefox-source.zip`.
 
 ## 7. Handling ToS / complaint risk calmly
 

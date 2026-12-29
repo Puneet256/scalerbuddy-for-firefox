@@ -65,23 +65,42 @@ Files are saved to `Downloads/Scaler/<title> - <height>p.mp4`, or `Downloads/Sca
 | `downloader.*` | Optional standalone diagnostic page (manual quality picker, `autostart=1`); never opened in normal use. |
 | `lib/` | Download engine, HLS parser, MP4 assembler/remuxer, mux.js. |
 | `test/` | Node unit tests (36 tests). |
-| `scripts/` | Dependency-free Node helpers for linting and packaging. |
+| `scripts/` | Dependency-free Node helpers for linting, packaging and the source archive. |
 | `docs/RELEASING.md` | Maintainer guide for publishing releases. |
+| `docs/AMO-REVIEWER-NOTES.md` | Copy-paste notes for the AMO source-code submission. |
 
 ### Development
 
-Requires Node.js (18+ recommended). No `npm install` needed — `npx` fetches Mozilla's `web-ext` on demand.
+Requires **Node.js 20 or newer** (24.x recommended). After cloning, install the single pinned build tool and you are set:
 
-```powershell
-npm.cmd run check    # syntax-check all runtime and script files
-npm.cmd test         # run all unit tests
-npm.cmd run lint     # web-ext lint (0 errors / 0 warnings)
-npm.cmd run build    # build a clean extension zip in dist/
+```bash
+npm ci          # install the pinned devDependency web-ext@10.10.0 from npm (once)
+npm run check   # syntax-check all runtime and script files
+npm test        # run all unit tests
+npm run lint    # web-ext lint (0 errors / 0 warnings)
+npm run build   # build the extension zip/xpi into dist/
+npm run source  # build the clean source archive into dist/ (for AMO source submission)
 ```
 
 > **Windows PowerShell note:** type `npm.cmd` instead of `npm` if PowerShell blocks `npm.ps1` (its default execution policy). In Command Prompt, plain `npm` works.
 
-`npm run build` produces `dist/scalerbuddy-for-firefox-<version>.zip` plus a copy named `dist/scalerbuddy-for-firefox.zip` (stable filename for GitHub Releases). The package contains only runtime files plus `LICENSE` and `lib/mux.js.LICENSE.txt` — `test/`, `scripts/`, `docs/` and repo files are excluded, and `manifest.json` sits at the zip root. `npm run release` chains `check`, `test` and `build`.
+`npm ci` installs the only dependency, `web-ext@10.10.0` (Mozilla's open-source CLI), pinned in `package.json` and locked in `package-lock.json`. There are **no runtime dependencies** and no bundler, transpiler or minifier — every first-party file is shipped exactly as written.
+
+`npm run build` produces `dist/scalerbuddy-for-firefox-<version>.zip` and `.xpi` plus stable-named copies (`dist/scalerbuddy-for-firefox.zip` / `.xpi`, used for GitHub Releases). The package contains only runtime files plus `LICENSE` and `lib/mux.js.LICENSE.txt` — `test/`, `scripts/`, `docs/` and repo files are excluded, and `manifest.json` sits at the zip root (verified automatically by the build script). `npm run release` chains `check`, `test`, `build` and `source`.
+
+#### Build from source (for AMO reviewers)
+
+Build environment used: **Windows 11 Home x64 (10.0.26300), Node.js 24.14.1, npm 11.11.0, web-ext 10.10.0**. It differs from Mozilla's default reviewer environment (Ubuntu 24.04.4 LTS ARM64, Node 24.14.0, npm 11.9.0) only in OS/architecture and patch versions — the build is pure JavaScript with no native modules or platform-specific steps, so the output files are identical.
+
+Steps to rebuild the exact packaged add-on:
+
+1. Install Node.js from <https://nodejs.org/> (Node >= 20; the 24.x LTS line is recommended and ships with npm).
+2. Extract the source archive (or clone the repository).
+3. `npm ci` — installs exactly `web-ext@10.10.0` and its dependencies from the public npm registry using the committed `package-lock.json`.
+4. `npm run build` — packages the add-on.
+5. Unpack `dist/scalerbuddy-for-firefox-1.0.0.zip` (or `.xpi`): its 21 files are byte-identical to the submitted add-on (the signed `.xpi` differs only by AMO's signature). Optional verification: `npm test` (36 tests) and `npm run lint` (0 errors / 0 warnings / 0 notices).
+
+`npm run source` builds `dist/scalerbuddy-for-firefox-1.0.0-source.zip` — the full repository source (README, LICENSE, TERMS, manifest, all runtime and test files, scripts, docs, `package.json`, `package-lock.json`) with `.git/`, `node_modules/`, `dist/` and local secrets excluded. That file is what to upload on AMO. Third-party library details for the reviewer notes are in [`docs/AMO-REVIEWER-NOTES.md`](docs/AMO-REVIEWER-NOTES.md).
 
 ## Disclaimer, personal use and privacy
 

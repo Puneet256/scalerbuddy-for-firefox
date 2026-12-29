@@ -40,27 +40,23 @@ function getVersion() {
   return version;
 }
 
-function findNpxCli() {
-  const candidates = [];
-  if (process.env.npm_execpath) {
-    candidates.push(path.join(path.dirname(process.env.npm_execpath), "npx-cli.js"));
+// Run the pinned, locally installed web-ext (the only devDependency). Keeping
+// it pinned in package.json + package-lock.json makes the build reproducible
+// for AMO reviewers, and spawning node directly with shell:false handles paths
+// containing spaces (e.g. "Default Project") on Windows.
+function findWebExt() {
+  const binPath = path.join(rootDir, "node_modules", "web-ext", "bin", "web-ext.js");
+  if (!fs.existsSync(binPath)) {
+    console.error(
+      "\nBuild tool not installed. Run: npm ci  (installs the pinned web-ext@10.10.0 from the public npm registry).\n"
+    );
+    process.exit(1);
   }
-  candidates.push(path.join(path.dirname(process.execPath), "node_modules", "npm", "bin", "npx-cli.js"));
-  for (const dir of String(process.env.PATH || "").split(path.delimiter)) {
-    if (dir) candidates.push(path.join(dir, "node_modules", "npm", "bin", "npx-cli.js"));
-  }
-  for (const candidate of candidates) {
-    try {
-      if (fs.existsSync(candidate)) return candidate;
-    } catch {}
-  }
-  return null;
+  return binPath;
 }
 
 function runWebExt(subcommand, extraArgs, options = {}) {
   const args = [
-    "--yes",
-    "web-ext",
     subcommand,
     "--source-dir", rootDir,
     ...ignoreFiles.flatMap((pattern) => ["--ignore-files", pattern]),
@@ -69,27 +65,12 @@ function runWebExt(subcommand, extraArgs, options = {}) {
     ...extraArgs
   ];
 
-  const npxCli = findNpxCli();
-  let result;
-  if (npxCli) {
-    // Run npx's CLI JS directly with node.exe and shell:false so libuv quotes
-    // paths containing spaces (e.g. "Default Project") correctly on Windows.
-    result = spawnSync(process.execPath, [npxCli, ...args], {
-      cwd: rootDir,
-      stdio: "inherit",
-      shell: false,
-      env: options.env ? { ...process.env, ...options.env } : process.env
-    });
-  } else {
-    const quote = (s) => (/[\s"&|<>^]/.test(s) ? `"${s.replace(/"/g, '\\"')}"` : s);
-    const cmdline = [process.platform === "win32" ? "npx.cmd" : "npx", ...args.map(quote)].join(" ");
-    result = spawnSync(cmdline, {
-      cwd: rootDir,
-      stdio: "inherit",
-      shell: true,
-      env: options.env ? { ...process.env, ...options.env } : process.env
-    });
-  }
+  const result = spawnSync(process.execPath, [findWebExt(), ...args], {
+    cwd: rootDir,
+    stdio: "inherit",
+    shell: false,
+    env: options.env ? { ...process.env, ...options.env } : process.env
+  });
 
   if (result.error) throw result.error;
   if (result.status !== 0) {
